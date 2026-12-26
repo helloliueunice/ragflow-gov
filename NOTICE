@@ -1,0 +1,28 @@
+RAGFlow PT-BR — kit de implantação para a administração pública brasileira
+Copyright 2026 contribuidores do kit RAGFlow PT-BR
+
+Este repositório é um kit independente de implantação em português do Brasil
+(PT-BR) do RAGFlow v1.1.0, destinado à administração pública brasileira.
+Não é um produto oficial da InfiniFlow e não constitui endosso, homologação
+nem recomendação do Governo brasileiro, de qualquer órgão público, do SISP
+ou da SGD.
+
+Este produto inclui arquivos de configuração Docker obtidos da distribuição
+pública do RAGFlow:
+
+    RAGFlow
+    https://github.com/infiniflow/ragflow
+    Tag: v1.1.0
+    Licença: Apache License, Version 2.0
+
+Os arquivos em docker/ foram copiados da tag v1.1.0 do repositório oficial
+infiniflow/ragflow, com a omissão deliberada de docker/.env (o arquivo
+oficial contém senhas de exemplo inadequadas para produção). As variáveis
+de ambiente oficiais estão documentadas em .env.example, com comentários
+em PT-BR e marcadores de substituição para todos os segredos.
+
+RAGFlow, InfiniFlow e os demais nomes de produtos citados pertencem aos
+respectivos titulares. O uso desses nomes descreve a origem do software
+e não implica patrocínio.
+
+Licença deste kit: Apache License, Version 2.0. Consulte o arquivo LICENSE.

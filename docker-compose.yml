@@ -1,0 +1,19 @@
+# Kit RAGFlow v1.1.0 PT-BR — ponto de entrada na raiz do repositório.
+# Os arquivos em docker/ são os oficiais da tag v1.1.0 de infiniflow/ragflow.
+# Imagem: infiniflow/ragflow:v1.1.0
+# Dependências padrão: Elasticsearch 8.11.3, MySQL 8.0.40, MinIO (pgsty/silo),
+# Kvrocks 2.16.0, NATS 2.14.2 e o serviço ragflow-cpu.
+#
+# Uso:
+#   cp .env.example .env
+#   # substitua todos os marcadores __SUBSTITUA_*__
+#   cp .env docker/.env
+#   docker compose --env-file .env up -d
+#
+# Overlay opcional com Ollama (execução local/on-premise):
+#   docker compose --env-file .env -f docker-compose.yml -f docker-compose.ollama.yml up -d
+
+name: ragflow-ptbr
+
+include:
+  - ./docker/docker-compose.yml

@@ -1,0 +1,48 @@
+# Overlay opcional: execução 100% local/on-premise com Ollama.
+# A porta do Ollama fica vinculada a 127.0.0.1 por padrão (OLLAMA_BIND_ADDR).
+# Modelos multilíngues documentados neste kit:
+#   - conversação: qwen2.5:7b
+#   - embeddings:  bge-m3
+#
+# Uso:
+#   docker compose --env-file .env -f docker-compose.yml -f docker-compose.ollama.yml up -d
+#   docker compose --env-file .env -f docker-compose.yml -f docker-compose.ollama.yml exec ollama ollama pull qwen2.5:7b
+#   docker compose --env-file .env -f docker-compose.yml -f docker-compose.ollama.yml exec ollama ollama pull bge-m3
+#
+# No RAGFlow, cadastre o provedor Ollama com URL base http://ollama:11434
+# (rede interna do Compose). Não publique a porta 11434 em 0.0.0.0.
+
+services:
+  ollama:
+    image: ollama/ollama:${OLLAMA_VERSION:-0.40.26}
+    container_name: ragflow-ollama
+    ports:
+      - "${OLLAMA_BIND_ADDR:-127.0.0.1}:${OLLAMA_HOST_PORT:-11434}:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+    networks:
+      - ragflow
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 20s
+
+  ragflow-cpu:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      # Coordenada interna para o RAGFlow alcançar o Ollama na rede Compose.
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://ollama:11434}
+
+volumes:
+  ollama_data:
+    driver: local
+
+networks:
+  ragflow:
+    driver: bridge

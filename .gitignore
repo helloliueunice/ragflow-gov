@@ -1,0 +1,15 @@
+# Segredos e arquivos de ambiente locais — nunca versionar
+.env
+docker/.env
+*.env.local
+
+# Dados e logs gerados em execução
+docker/ragflow-logs/
+docker/oceanbase/data/
+docker/oceanbase/conf/
+docker/seekdb/
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
